@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreshBite - Online Food Ordering</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; color: #333; line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+
+    header {
+      background: linear-gradient(135deg, #1b814c 0%, #2ecc71 100%);
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    .logo { font-size: 1.8rem; font-weight: 700; letter-spacing: -0.5px; }
+    .logo span { color: #ffe066; }
+    nav ul { list-style: none; display: flex; gap: 1.5rem; }
+    nav a { color: white; font-weight: 500; padding: 0.4rem 0.8rem; border-radius: 6px; transition: background 0.2s; }
+    nav a:hover { background: rgba(255,255,255,0.2); }
+
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                  url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&h=400&fit=crop') center/cover;
+      color: white;
+      text-align: center;
+      padding: 5rem 2rem;
+    }
+    .hero h1 { font-size: 2.8rem; margin-bottom: 0.5rem; }
+    .hero p { font-size: 1.2rem; opacity: 0.95; margin-bottom: 1.5rem; }
+    .search-box {
+      display: flex;
+      max-width: 550px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 50px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .search-box input {
+      flex: 1;
+      border: none;
+      padding: 1rem 1.5rem;
+      font-size: 1rem;
+      outline: none;
+    }
+    .search-box button {
+      background: #1b814c;
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+    section { margin-bottom: 3rem; }
+    section h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      color: #1b814c;
+      border-bottom: 3px solid #2ecc71;
+      display: inline-block;
+      padding-bottom: 0.3rem;
+    }
+
+    .restaurant-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .restaurant-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .restaurant-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+    .restaurant-card img { width: 100%; height: 160px; object-fit: cover; }
+    .restaurant-info { padding: 1.2rem; }
+    .restaurant-info h3 { font-size: 1.2rem; margin-bottom: 0.3rem; }
+    .rating { color: #f39c12; font-size: 0.9rem; margin-bottom: 0.5rem; }
+    .tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .tag { background: #e8f5e9; color: #1b814c; padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.75rem; }
+    .btn {
+      display: inline-block;
+      background: #1b814c;
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .btn:hover { background: #156b3e; }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #1b814c;
+      color: #1b814c;
+    }
+    .btn-outline:hover { background: #1b814c; color: white; }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .feature-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+    .feature-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .feature-card h3 { color: #1b814c; margin-bottom: 0.3rem; }
+
+    footer {
+      background: #2c3e50;
+      color: #bdc3c7;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 2rem;
+    }
+    footer a { color: #2ecc71; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Fresh<span>Bite</span></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="checkout.html">Checkout</a></li>
+        <li><a href="track-order.html">Track Order</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>Delicious Food, Delivered Fast</h1>
+    <p>Order from your favorite restaurants and get it delivered to your doorstep</p>
+    <form class="search-box" action="menu.html" method="get">
+      <input type="text" name="search" placeholder="Search restaurants or cuisines...">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+
+  <div class="container">
+
+    <section id="restaurants">
+      <h2>Popular Restaurants</h2>
+      <div class="restaurant-grid">
+
+        <article class="restaurant-card">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400&h=200&fit=crop" alt="Spice Garden Restaurant">
+          <div class="restaurant-info">
+            <h3>Spice Garden</h3>
+            <p class="rating">&#9733;&#9733;&#9733;&#9733;&#9734; 4.5 (320 reviews)</p>
+            <div class="tags">
+              <span class="tag">Indian</span>
+              <span class="tag">Vegetarian</span>
+              <span class="tag">30-40 min</span>
+            </div>
+            <a href="menu.html?restaurant=spice-garden" class="btn">View Menu</a>
+          </div>
+        </article>
+
+        <article class="restaurant-card">
+          <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&h=200&fit=crop" alt="Burger Hub">
+          <div class="restaurant-info">
+            <h3>Burger Hub</h3>
+            <p class="rating">&#9733;&#9733;&#9733;&#9733;&#9733; 4.8 (512 reviews)</p>
+            <div class="tags">
+              <span class="tag">American</span>
+              <span class="tag">Fast Food</span>
+              <span class="tag">20-30 min</span>
+            </div>
+            <a href="menu.html?restaurant=burger-hub" class="btn">View Menu</a>
+          </div>
+        </article>
+
+        <article class="restaurant-card">
+          <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400&h=200&fit=crop" alt="Sushi Express">
+          <div class="restaurant-info">
+            <h3>Sushi Express</h3>
+            <p class="rating">&#9733;&#9733;&#9733;&#9733;&#9734; 4.6 (280 reviews)</p>
+            <div class="tags">
+              <span class="tag">Japanese</span>
+              <span class="tag">Seafood</span>
+              <span class="tag">35-45 min</span>
+            </div>
+            <a href="menu.html?restaurant=sushi-express" class="btn">View Menu</a>
+          </div>
+        </article>
+
+        <article class="restaurant-card">
+          <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=400&h=200&fit=crop" alt="Pizza Palace">
+          <div class="restaurant-info">
+            <h3>Pizza Palace</h3>
+            <p class="rating">&#9733;&#9733;&#9733;&#9733;&#9734; 4.4 (410 reviews)</p>
+            <div class="tags">
+              <span class="tag">Italian</span>
+              <span class="tag">Pizza</span>
+              <span class="tag">25-35 min</span>
+            </div>
+            <a href="menu.html?restaurant=pizza-palace" class="btn">View Menu</a>
+          </div>
+        </article>
+
+        <article class="restaurant-card">
+          <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&h=200&fit=crop" alt="Green Bowl">
+          <div class="restaurant-info">
+            <h3>Green Bowl</h3>
+            <p class="rating">&#9733;&#9733;&#9733;&#9733;&#9733; 4.9 (190 reviews)</p>
+            <div class="tags">
+              <span class="tag">Healthy</span>
+              <span class="tag">Salads</span>
+              <span class="tag">15-25 min</span>
+            </div>
+            <a href="menu.html?restaurant=green-bowl" class="btn">View Menu</a>
+          </div>
+        </article>
+
+        <article class="restaurant-card">
+          <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&h=200&fit=crop" alt="Taco Fiesta">
+          <div class="restaurant-info">
+            <h3>Taco Fiesta</h3>
+            <p class="rating">&#9733;&#9733;&#9733;&#9733;&#9734; 4.3 (245 reviews)</p>
+            <div class="tags">
+              <span class="tag">Mexican</span>
+              <span class="tag">Tacos</span>
+              <span class="tag">20-30 min</span>
+            </div>
+            <a href="menu.html?restaurant=taco-fiesta" class="btn">View Menu</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>Why Choose FreshBite?</h2>
+      <div class="features">
+        <div class="feature-card">
+          <div class="feature-icon">&#127860;</div>
+          <h3>Wide Selection</h3>
+          <p>Browse hundreds of restaurants and thousands of dishes</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128666;</div>
+          <h3>Fast Delivery</h3>
+          <p>Hot food delivered to your door in 30 minutes or less</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128179;</div>
+          <h3>Secure Payment</h3>
+          <p>Multiple payment options with encrypted transactions</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128205;</div>
+          <h3>Live Tracking</h3>
+          <p>Track your order in real-time from kitchen to doorstep</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2026 FreshBite - Online Food Ordering Platform</p>
+    <p>
+      <a href="index.html">Home</a> |
+      <a href="menu.html">Menu</a> |
+      <a href="cart.html">Cart</a> |
+      <a href="checkout.html">Checkout</a> |
+      <a href="track-order.html">Track Order</a>
+    </p>
+  </footer>
+
+</body>
+</html>
